@@ -343,7 +343,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
       if (!es[0].isIntersecting) return; cio.disconnect();
       var t0 = performance.now();
       (function tick(t) {
-        var p = Math.min(1, (t - t0) / 1600); p = 1 - Math.pow(1 - p, 3);
+        var p = Math.min(1, (t - t0) / 3400); p = 1 - Math.pow(1 - p, 3);
         cnt.textContent = Math.round(10000 * p).toLocaleString('en-US') + '+';
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
