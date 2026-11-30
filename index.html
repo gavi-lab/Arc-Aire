@@ -112,7 +112,6 @@ section[id]{scroll-margin-top:84px}
 header.glass{transition:background .4s ease,box-shadow .4s ease}
 header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rgba(255,255,255,.6));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.45),0 22px 44px -22px rgba(0,0,0,.5)}
 .btn:active{transform:scale(.97)}
-#prog{position:fixed;left:0;top:0;right:0;height:2px;z-index:60;background:var(--ink);transform-origin:left;transform:scaleX(0)}
 .navl.cur{background:rgba(22,26,23,.09)}
 .seg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;display:flex;gap:2px;padding:4px;border-radius:999px}
 .seg button{position:relative;overflow:hidden;min-height:40px;padding:0 13px;border:0;border-radius:999px;background:none;color:#111;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .3s ease,color .3s ease}
@@ -161,7 +160,6 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <a href="#inquiry" class="btn" style="min-height: 44px; padding: 0 20px; font-size: 14px">Start my project</a>
 </header></div></div>
 
-<div id="prog" aria-hidden="true"></div>
 <main id="top">
 
 <section><div id="hero" class="wrap" style="padding-top: 86px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px clamp(32px, 5vw, 72px)">
@@ -170,7 +168,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <p class="lead" style="max-width: 500px; font-size: 18px">Arc &amp; Aire creates custom-tailored art packages for interior designers, hotels, restaurants and more. Designed around your project, then produced and framed in-house.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
 <a href="#inquiry" class="btn">Start my project<span aria-hidden="true">&rarr;</span></a>
-<a href="#trade" class="tlink">For the trade</a>
+<a href="#trade" class="tlink">Trade program</a>
 </div>
 </div>
 <figure class="archin" style="flex: 1 1 400px; min-width: 0"><div id="hero-fig" style="display: flex; flex-direction: column; gap: 12px">
@@ -251,7 +249,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <section id="trade" class="dark"><div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 48px 80px">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <p class="eye">Trade</p>
-<h2 class="h1">For the <span class="it">trade.</span></h2>
+<h2 class="h1">For design <span class="it">professionals.</span></h2>
 <p class="lead" style="max-width: 480px; font-size: 18px">Trade pricing with no minimum, whether you need one piece for a residence or a full package for a hotel.</p>
 <div><a href="#inquiry" class="btn" style="background: var(--bg); color: var(--ink)">Start my project<span aria-hidden="true">&rarr;</span></a></div>
 </div>
@@ -396,10 +394,6 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
         heroT.style.transform = 'translate3d(0,' + (-sy * 0.06) + 'px,0)';
         heroT.style.opacity = 1 - clamp(sy / (vh * 0.9)) * 0.75;
         heroF.style.transform = 'translate3d(' + (mx * -10) + 'px,' + (sy * 0.05 + my * -10) + 'px,0)';
-      }
-      if (heroImgs.length && innerWidth <= 900 && sy < vh * 1.3) {
-        var hr = heroImgs[0].parentNode.getBoundingClientRect(), hy = Math.max(-1, Math.min(1, (hr.top + hr.height / 2 - vh / 2) / (vh * 0.6))) * -(hr.height * 0.115);
-        heroImgs.forEach(function (im) { im.style.translate = '0 ' + hy.toFixed(1) + 'px'; });
       }
       if (words.length) {
         var r = st.getBoundingClientRect();
@@ -553,6 +547,8 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #hero-text{gap:16px!important}
 #hero-text p{font-size:13px!important;line-height:1.45;letter-spacing:-.02em;word-spacing:-.04em}
 #hero .slides{aspect-ratio:1/1!important;max-width:none!important}
+#hero .slides img{transform:scale(1.35)!important;transform-origin:50% 6%}
+#hero .slides img[src*="room-loft"]{transform-origin:100% 6%}
 section[aria-label="At a glance"]>.wrap{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding-block:16px!important}
 section[aria-label="At a glance"] .h2{font-size:19px;white-space:nowrap}
 section[aria-label="At a glance"] .lab{font-size:11.5px;line-height:1.35}
@@ -569,9 +565,6 @@ section[aria-labelledby="who-heading"]>.wrap>div{gap:24px!important}
 .bf-sw .bf-o{padding:12px;gap:8px}
 .bf-dots{height:34px}
 .bf-rows .bf-o{min-height:54px}
-}
-@media (max-width:900px){
-#hero .slides img{inset:-12% 0;height:124%;will-change:translate}
 }
 @media (max-width:640px){
 .mark{height:26px}
