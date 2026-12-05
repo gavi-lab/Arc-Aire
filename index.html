@@ -134,7 +134,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 .artmq{display:flex;width:max-content;animation:aaMarq 90s linear infinite}
 .artmq:hover{animation-play-state:paused}
 .artmq>div{display:flex;gap:16px;padding-right:16px}
-.artmq .art{width:clamp(150px,15vw,210px);flex:0 0 auto}
+.artmq .art{width:clamp(190px,19vw,270px);aspect-ratio:3/2;flex:0 0 auto;box-shadow:0 10px 24px -14px rgba(22,26,23,.45)}.artmq .art img{object-fit:cover;mix-blend-mode:normal}
 .bcard{max-width:420px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
 .bcard>div{display:flex;justify-content:space-between;gap:16px;padding:12px 16px;font-size:14px}
 .bcard>div+div{border-top:1px solid var(--line)}
@@ -148,6 +148,37 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 #trade>.wrap{position:relative}
 .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
 .tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
+
+#formats .fgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media (min-width:901px){.ffig{position:sticky;top:110px}}
+.fview{position:relative;aspect-ratio:1100/790;border-radius:var(--r);overflow:hidden;background:#E7E9E3}
+.fview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.ffig figcaption{margin-top:10px;font-size:13px;color:var(--mute)}
+.fseg{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--panel);align-self:flex-start}
+.fseg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .3s ease,color .3s ease}
+.fseg button.on{background:var(--ink);color:var(--bg)}
+.fsw{display:grid;grid-template-columns:repeat(9,minmax(0,56px));gap:8px}
+@media (max-width:900px){.fsw{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(20px,4vw,56px));padding:5px clamp(20px,4vw,56px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 44px),transparent)}.fsw::-webkit-scrollbar{display:none}.fsw button{flex:0 0 60px;width:60px!important}}
+.fsw button{width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--panel);cursor:pointer;box-shadow:0 0 0 1px var(--line);transition:box-shadow .25s ease,transform .25s ease}
+.fsw button img{display:block;width:100%;height:100%;object-fit:cover}
+.fsw button:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--ink)}
+.fsw button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.fgl{display:flex;align-items:baseline;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.fgn{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.fwide{position:absolute;right:14px;top:14px;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fwide[hidden]{display:none}
+.fwide button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.fwide button.on{background:var(--ink);color:var(--bg)}
+.fszl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fszl li{padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-variant-numeric:tabular-nums}
+.fszl .any{border-color:transparent;color:var(--mute);padding-left:4px}
+.fsz{width:100%;border-collapse:collapse;font-size:15px}
+.fsz td{padding:11px 0;border-top:1px solid var(--line)}
+.fsz tr:last-child td{border-bottom:1px solid var(--line)}
+.fsz td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fsz .any td{color:var(--mute)}
+.ftbc{display:inline-block;padding:3px 9px;border-radius:999px;background:#F3E3B5;color:#4A3A08;font-size:12px;font-weight:500}
+@media (max-width:900px){#formats .fgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -156,7 +187,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <div style="position: sticky; top: 14px; z-index: 40; height: 0"><div class="wrap">
 <header class="glass" style="border-radius: 999px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 6px 6px 24px">
 <a href="#top" style="display: inline-flex; align-items: center; gap: 14px; min-height: 44px; text-decoration: none"><img src="images/logo-mark-small.svg" alt="" width="542" height="440" class="mark"><span class="wm">Arc &amp; Aire</span></a>
-<nav aria-label="Primary" class="navlinks"><a class="navl" href="#studio">Studio</a><a class="navl" href="#work">Work</a><a class="navl" href="#trade">Trade</a><a class="navl" href="#process">Process</a></nav>
+<nav aria-label="Primary" class="navlinks"><a class="navl" href="#studio">Studio</a><a class="navl" href="#work">Work</a><a class="navl" href="#formats">Formats</a><a class="navl" href="#trade">Trade</a><a class="navl" href="#process">Process</a></nav>
 <a href="#inquiry" class="btn" style="min-height: 44px; padding: 0 20px; font-size: 14px">Start my project</a>
 </header></div></div>
 
@@ -165,7 +196,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <section><div id="hero" class="wrap" style="padding-top: 86px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px clamp(32px, 5vw, 72px)">
 <div id="hero-text" class="stag" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <h1 class="h1" style="font-size: clamp(46px, min(6.4vw, 11vh), 100px); line-height: .96">Art made for the space it <span class="it">hangs in.</span></h1>
-<p class="lead" style="max-width: 500px; font-size: 18px">Arc &amp; Aire creates custom-tailored art packages for interior designers, hotels, restaurants and more. Designed around your project, then produced and framed in-house.</p>
+<p class="lead" style="max-width: 500px; font-size: 18px">Arc &amp; Aire creates custom-tailored art packages for interior designers, hotels, restaurants and more. Designed in-house around your project, then printed, framed and delivered ready to hang.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
 <a href="#inquiry" class="btn">Start my project<span aria-hidden="true">&rarr;</span></a>
 <a href="#trade" class="tlink">Trade program</a>
@@ -173,10 +204,10 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 </div>
 <figure class="archin" style="flex: 1 1 400px; min-width: 0"><div id="hero-fig" style="display: flex; flex-direction: column; gap: 12px">
 <div class="ph arch slides" style="aspect-ratio: 4 / 4.5; max-width: min(470px, max(250px, calc((100vh - 290px) * .889))); margin-inline: auto; width: 100%">
-<img class="on" alt="A lounge with a framed canvas above a green velvet sofa" data-cap="Concept study. Framed canvas for a lounge." src="images/room-lounge.jpg" style="object-position: 50% 60%">
-<img alt="A framed canvas of a calla lily above a bed" data-cap="Concept study. A single canvas for a guestroom." src="images/room-bed.jpg">
-<img alt="A framed print of a back bar above a bar" data-cap="Concept study. A framed print for a bar." src="images/room-bar.jpg">
-<img alt="A framed canvas above a linen sofa" data-cap="Concept study. One piece for a residence." src="images/room-loft.jpg" style="object-position: 82% 22%">
+<img class="on" alt="A framed black and white seascape above a sage green sofa" src="images/room-lounge.jpg" style="object-position: 45% 30%">
+<img alt="A framed canvas of pink mountains under a moon above a bed" src="images/room-bed.jpg" style="object-position: 55% 30%">
+<img alt="A framed canvas of a storm cloud above a dining table" src="images/room-dining.jpg" style="object-position: 50% 30%">
+<img alt="A framed canvas of a mountain reflected in a lake above a walnut sideboard" src="images/room-loft.jpg" style="object-position: 90% 30%">
 </div>
 </div></figure>
 </div></section>
@@ -184,7 +215,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <section aria-label="At a glance" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)"><div class="wrap" style="padding-block: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 48px">
 <div style="display: flex; flex-direction: column; gap: 6px"><p class="h2" id="count">10,000+</p><p class="lab">pieces produced <br class="mbr">and shipped</p></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><p class="h2"><span class="it">Made to order</span></p><p class="lab">every package designed around one project</p></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><p class="h2">In-house</p><p class="lab">printing, framing and quality control</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><p class="h2">In-house</p><p class="lab">design, art direction and final approval</p></div>
 </div></section>
 
 <section id="studio"><div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 32px 80px">
@@ -194,11 +225,11 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 </div>
 <div style="flex: 2 1 480px; min-width: 0; max-width: 680px; display: flex; flex-direction: column; gap: 20px">
 <p id="statement" style="font-size: clamp(22px, 2.3vw, 30px); line-height: 1.28; letter-spacing: -.02em">We do not sell prints from a catalog. We study your space, your palette and the people who will stand in it, then compose a complete art package for that project alone.</p>
-<p class="mute">Everything is printed, framed and checked in-house, and what you approve on screen is proofed in print before anything ships.</p>
+<p class="mute">Every art package is designed in our studio and produced to our specification. What you approve on screen is proofed in print before anything ships.</p>
 </div>
 </div></section>
 
-<section aria-label="Framed pieces" class="artband"><div class="artmq"><div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-bar.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-meadow.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-rider.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-calla.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-dancer.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-cocktail.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-bar.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-meadow.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-rider.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-calla.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-dancer.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-cocktail.jpg"></div></div><div aria-hidden="true"><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-bar.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-meadow.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-rider.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-calla.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-dancer.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-cocktail.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-bar.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-meadow.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-rider.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-calla.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-dancer.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/art-cocktail.jpg"></div></div></div></section>
+<section aria-label="A selection of pieces" class="artband"><div class="artmq"><div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-407.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-370.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-430.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-301.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-283.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-337.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-404.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-442.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-325.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-409.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-293.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-439.jpg"></div></div><div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-407.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-370.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-430.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-301.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-283.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-337.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-404.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-442.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-325.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-409.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-293.jpg"></div><div class="art"><img loading="lazy" decoding="async" alt="" src="images/piece-439.jpg"></div></div></div></section>
 
 <section id="work" class="hsec">
 <div class="hsticky">
@@ -208,28 +239,28 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 </div>
 <div class="htrack" id="htrack">
 <figure class="hcard">
-<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed print of a back bar hanging above a bar with leather stools" src="images/room-bar.jpg"></div>
-<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">01</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Restaurant bar</span><span class="lab">One framed print above the back bar.</span></span></figcaption>
+<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of an olive branch above a bar cart" src="images/room-bar.jpg"></div>
+<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">01</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Bar</span><span class="lab">One framed canvas above the bar cart.</span></span></figcaption>
 </figure>
 <figure class="hcard">
-<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of a calla lily on a plaster-pink wall above a bed" src="images/room-bed.jpg"></div>
+<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of pink mountains under a moon above a bed" src="images/room-bed.jpg"></div>
 <figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">02</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Hotel guestroom</span><span class="lab">A single canvas above the bed.</span></span></figcaption>
 </figure>
 <figure class="hcard">
-<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed print above a long wooden table with black chairs" src="images/room-dining.jpg"></div>
-<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">03</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Workplace</span><span class="lab">A statement piece for a shared table.</span></span></figcaption>
+<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of a storm cloud above a dining table" src="images/room-dining.jpg"></div>
+<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">03</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Private dining room</span><span class="lab">A single canvas to set the tone of the table.</span></span></figcaption>
 </figure>
 <figure class="hcard">
-<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas above a linen sofa" src="images/room-loft.jpg"></div>
+<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of a mountain reflected in a lake above a walnut sideboard" src="images/room-loft.jpg"></div>
 <figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">04</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Private residence</span><span class="lab">One piece in the client's own palette.</span></span></figcaption>
 </figure>
 <figure class="hcard">
-<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed print above a long wooden dining table" src="images/room-table.jpg"></div>
-<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">05</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Private dining room</span><span class="lab">A single print to set the tone of the table.</span></span></figcaption>
+<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of an acacia tree at sunset above a desk" src="images/room-table.jpg"></div>
+<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">05</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Workplace</span><span class="lab">A statement piece above the desk.</span></span></figcaption>
 </figure>
 <figure class="hcard">
-<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A tall framed canvas of a meadow on a plain wall" src="images/room-bistro.jpg"></div>
-<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">06</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Reception</span><span class="lab">One tall canvas to anchor the wall.</span></span></figcaption>
+<div class="ph parx" style="aspect-ratio: 4 / 3"><img loading="lazy" decoding="async" alt="A framed canvas of two cranes above a sage green sofa" src="images/room-bistro.jpg"></div>
+<figcaption style="display: flex; align-items: baseline; gap: 14px"><span class="it mute" style="font-size: 20px">06</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="h3">Reception</span><span class="lab">One wide canvas to anchor the seating.</span></span></figcaption>
 </figure>
 </div>
 <div class="wrap" style="width: 100%"><div class="hbar"><span id="hcount" class="lab">01 / 06</span><span class="hline"><span id="hfill"></span></span><span id="hhint" class="lab">Keep scrolling</span></div></div>
@@ -245,6 +276,22 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 <div class="rv" style="display: flex; flex-direction: column; gap: 10px"><h3 class="h3"><span class="it" style="font-size: 26px">and more</span></h3><p class="mute">Residences, multifamily, workplace and healthcare, delivered to your schedule.</p></div>
 </div>
 </div></section>
+
+<section id="formats" aria-labelledby="formats-heading"><div class="wrap sec"><div class="fgrid">
+<figure class="ffig rv"><div class="fview"><img id="fimgA" alt="A landscape artwork shown in the selected frame" src="images/frames/canvas-black.jpg"><img id="fimgB" alt="" aria-hidden="true" style="opacity:0" src="images/frames/canvas-black.jpg"><div class="fwide" id="fwide" role="group" aria-label="Frame profile" hidden><button type="button" class="on" data-w="0">Standard</button><button type="button" data-w="1">Wide</button></div></div><figcaption id="fcap">Framed canvas, black</figcaption></figure>
+<div class="rv" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 14px"><p class="eye">Formats</p><h2 id="formats-heading" class="h1">Framed, in <span class="it">any size.</span></h2></div>
+<p class="lead" style="max-width: 480px">Every piece arrives framed and ready to hang. Choose a format and a finish, or let us recommend one for the room.</p>
+<div class="fseg" role="group" aria-label="Format"><button type="button" class="on" data-fmt="canvas">Framed canvas</button><button type="button" data-fmt="print">Framed print</button></div>
+<div id="fsw" role="group" aria-label="Frame finish" style="display: flex; flex-direction: column; gap: 10px"></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px"><p class="eye">Popular sizes</p><span class="ftbc">Sample sizes: to be confirmed</span></div>
+<ul class="fszl"><li>12 &times; 18 in</li><li>16 &times; 24 in</li><li>20 &times; 30 in</li><li>24 &times; 36 in</li><li>30 &times; 45 in</li><li class="any">or any size, made to the wall</li></ul>
+<p class="lab">Pricing is quoted per project. Trade accounts receive a price guide on request.</p>
+</div>
+<a href="#inquiry" class="btn" style="align-self: flex-start">Start my project<span aria-hidden="true">&rarr;</span></a>
+</div>
+</div></div></section>
 
 <section id="trade" class="dark"><div class="wrap sec" style="display: flex; flex-wrap: wrap; gap: 48px 80px">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
@@ -483,7 +530,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 .bf-sum dt{color:var(--mute);flex:0 0 auto}
 .bf-sum dd{font-weight:500;text-align:right}
 .bf-thumbs{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
-.bf-thumbs img{width:34px;height:44px;object-fit:cover;border-radius:2px;display:block}
+.bf-thumbs img{width:48px;height:32px;object-fit:cover;border-radius:2px;display:block}
 .bf-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,4vw,56px);border-top:1px solid var(--line)}
 .bf-step{display:flex;flex-direction:column;gap:18px;max-width:980px}
 .bf-step>*{animation:bfIn .75s cubic-bezier(.2,.7,.2,1) both}
@@ -501,9 +548,9 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 .bf-tiles img{width:100%;aspect-ratio:4/4.4;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .bf-tiles .bf-o:hover img{transform:scale(1.05)}
 .bf-tiles span{padding:12px 14px;font-size:15px;font-weight:500}
-.bf-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:10px;max-width:900px}
+.bf-art{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:10px;max-width:900px}
 .bf-art .bf-o{padding:0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
-.bf-art img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.bf-art img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .bf-art span{padding:9px 10px;font-size:13px}
 .bf-o[aria-pressed="true"]::after{content:"";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23F1F2EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .bf-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;max-width:760px}
@@ -529,7 +576,7 @@ header.glass.scrolled{background:linear-gradient(140deg,rgba(255,255,255,.86),rg
 .bf-next>div{display:flex;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
 .bf-next b{font-weight:500;display:block;font-size:17px;margin-bottom:3px}
 .bf-next .n{font-style:italic;color:var(--mute);font-size:20px;flex:0 0 28px}
-@media (max-width:900px){.bf-body{grid-template-columns:minmax(0,1fr)}.bf-side{display:none}.bf-done{grid-template-columns:minmax(0,1fr)}.bf-tiles{grid-template-columns:repeat(2,1fr)}.bf-art{grid-template-columns:repeat(3,1fr)}.bf-top .wm{display:none}}
+@media (max-width:900px){.bf-body{grid-template-columns:minmax(0,1fr)}.bf-side{display:none}.bf-done{grid-template-columns:minmax(0,1fr)}.bf-tiles{grid-template-columns:repeat(2,1fr)}.bf-art{grid-template-columns:repeat(2,1fr)}.bf-top .wm{display:none}}
 @media (prefers-reduced-motion:reduce){#brief,.bf-step>*,.bf-opts>*,.bf-sum>div{animation:none!important;transition:none!important}}
 .bf-main{display:flex;flex-direction:column}
 #bf-stage{margin:auto 0;width:100%}
@@ -547,8 +594,8 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #hero-text{gap:16px!important}
 #hero-text p{font-size:13px!important;line-height:1.45;letter-spacing:-.02em;word-spacing:-.04em}
 #hero .slides{aspect-ratio:1/1!important;max-width:none!important}
-#hero .slides img{transform:scale(1.35)!important;transform-origin:50% 6%}
-#hero .slides img[src*="room-loft"]{transform-origin:100% 6%}
+#hero .slides img{transform:scale(1.14)!important;transform-origin:45% 12%}
+#hero .slides img[src*="room-loft"]{transform-origin:100% 12%}
 section[aria-label="At a glance"]>.wrap{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding-block:16px!important}
 section[aria-label="At a glance"] .h2{font-size:19px;white-space:nowrap}
 section[aria-label="At a glance"] .lab{font-size:11.5px;line-height:1.35}
@@ -585,8 +632,8 @@ header.glass>.btn{transition:opacity .45s ease .15s,transform .6s cubic-bezier(.
   var stage = d.getElementById('bf-stage'), body = d.getElementById('bf-body'), side = d.getElementById('bf-side'), sum = d.getElementById('bf-sum'), arch = d.getElementById('bf-archimg');
   var bar = d.getElementById('bf-bar'), count = d.getElementById('bf-count'), foot = d.getElementById('bf-foot'), back = d.getElementById('bf-back'), next = d.getElementById('bf-next'), err = d.getElementById('bf-err');
   var S = { type: '', spaces: [], taste: [], palette: '', pieces: '', timing: '', budget: '', files: [], link: '', notes: '', name: '', firm: '', email: '', role: '' };
-  var IMG = { 'Hotel or resort': 'room-bed', 'Restaurant or bar': 'room-bar', 'Private residence': 'room-loft', 'Workplace': 'room-dining', 'Something else': 'room-bistro' };
-  var ART = { 'Landscape': 'art-meadow', 'Figures': 'art-rider', 'Botanical': 'art-calla', 'Movement': 'art-dancer', 'Still life': 'art-cocktail', 'Pattern and detail': 'art-bar' };
+  var IMG = { 'Hotel or resort': 'room-bed', 'Restaurant or bar': 'room-bar', 'Private residence': 'room-loft', 'Workplace': 'room-table', 'Something else': 'room-bistro' };
+  var ART = { 'Landscape': 'piece-407', 'Figures': 'piece-370', 'Botanical': 'piece-430', 'Movement': 'piece-301', 'Still life': 'piece-283', 'Pattern and detail': 'piece-337' };
   var steps = [
     { k: 'type', kind: 'tiles', q: 'What are we making <i>art for?</i>', opts: Object.keys(IMG) },
     { k: 'spaces', kind: 'chips', q: 'Which spaces <i>need art?</i>', hint: 'Choose as many as apply.', opts: ['Lobby or reception', 'Guestrooms', 'Corridors', 'Dining room', 'Bar', 'Lounge', 'Living spaces', 'Bedrooms', 'Offices', 'Meeting rooms', 'Somewhere else'] },
@@ -748,6 +795,45 @@ header.glass>.btn{transition:opacity .45s ease .15s,transform .6s cubic-bezier(.
       else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); }
     }
   });
+})();
+</script>
+<script>
+(function () {
+  var F = {
+    canvas: { label: 'Framed canvas', groups: [['', [['black','Black','#2B2B2B'],['white','White','#F4F4F2'],['walnut','Walnut','#5A3A22'],['oak','Oak','#D9BD93'],['natural','Natural wood','#EBDCC0'],['espresso','Espresso','#4A342C'],['gold','Gold','#B9995A'],['silver','Silver','#A9ABAD']]]] },
+    print: { label: 'Framed print', groups: [
+      ['Classic', [['black','Black','#2B2B2B',1],['white','White','#F7F7F5',1],['oak','Oak','#DDBF94',1],['natural','Natural wood','#EADBC2'],['espresso','Espresso','#4A2F2B'],['gold','Gold','#B8923F']]],
+      ['Premium', [['gold-plein-air','Atelier Gold','#D9A441'],['copper','Burnished Copper','#7A4A1E'],['slim-black-silver','Slate & Silver','#4B4B4B'],['slim-black-gold','Umber & Gold','#3A2A26'],['espresso-gold','Aged Bronze','#4A3A22'],['framers-black-gold','Noir Gilt','#1E1E22'],['concerto-black-gold','Salon Noir','#15161C'],['barnwood-white','Limewash','#EDEDE8'],['barnwood-gray','Weathered Ash','#8C8C88']]]
+    ] }
+  };
+  var d = document, sw = d.getElementById('fsw'); if (!sw) return;
+  var A = d.getElementById('fimgA'), B = d.getElementById('fimgB'), cap = d.getElementById('fcap'), wt = d.getElementById('fwide'), fmt = 'canvas', top = A, cur = null, wide = false, seq = 0;
+  function show() {
+    var w = wide && cur[3], src = 'images/frames/' + fmt + '-' + cur[0] + (w ? '-wide' : '') + '.jpg', nxt = top === A ? B : A, old = top, im = new Image(), me = ++seq;
+    im.onload = function () { if (me !== seq) return; nxt.src = src; nxt.style.opacity = 1; old.style.opacity = 0; top = nxt; };
+    im.src = src; cap.textContent = F[fmt].label + ', ' + cur[1].toLowerCase() + (w ? ', wide profile' : '');
+    wt.hidden = !cur[3]; [].forEach.call(wt.children, function (c) { var on = (c.getAttribute('data-w') === '1') === !!w; c.className = on ? 'on' : ''; c.setAttribute('aria-pressed', on); });
+  }
+  function build() {
+    sw.textContent = ''; var first = true;
+    F[fmt].groups.forEach(function (g) {
+      var l = d.createElement('p'), nm = d.createElement('span'); l.className = 'fgl'; l.textContent = g[0] || 'Finish'; nm.className = 'fgn'; l.appendChild(nm); sw.appendChild(l);
+      var row = d.createElement('div'); row.className = 'fsw';
+      g[1].forEach(function (f) {
+        var b = d.createElement('button'), im = d.createElement('img'); b.type = 'button'; b.title = f[1]; b.setAttribute('aria-label', f[1]);
+        im.src = 'images/frames/sw/' + fmt + '-' + f[0] + '.jpg'; im.alt = ''; im.loading = 'lazy'; im.width = 56; im.height = 56; b.appendChild(im);
+        b._n = nm; b._f = f; b.setAttribute('aria-pressed', first); if (first) { b.className = 'on'; cur = f; nm.textContent = f[1]; first = false; }
+        b.addEventListener('click', function () { [].forEach.call(sw.querySelectorAll('button'), function (c) { c.className = ''; c.setAttribute('aria-pressed', false); }); [].forEach.call(sw.querySelectorAll('.fgn'), function (c) { c.textContent = ''; }); b.className = 'on'; b.setAttribute('aria-pressed', true); nm.textContent = f[1]; cur = f; show(); });
+        row.appendChild(b);
+      });
+      sw.appendChild(row);
+    });
+  }
+  [].forEach.call(d.querySelectorAll('.fseg button'), function (b) {
+    b.addEventListener('click', function () { if (b.getAttribute('data-fmt') === fmt) return; fmt = b.getAttribute('data-fmt'); [].forEach.call(b.parentNode.children, function (c) { c.className = c === b ? 'on' : ''; }); wide = false; build(); show(); });
+  });
+  [].forEach.call(wt.children, function (c) { c.addEventListener('click', function () { wide = c.getAttribute('data-w') === '1'; show(); }); });
+  build(); wt.hidden = !cur[3];
 })();
 </script>
 </body>
